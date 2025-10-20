@@ -1,0 +1,11 @@
+const express = require('express');
+const { body, param } = require('express-validator');
+const router = express.Router();
+const usersCtrl = require('../controllers/usersController');
+const auth = require('../middlewares/auth');
+const validate = require('../middlewares/validate');
+router.use(auth.mockLogin);
+router.get('/', auth.requireAuth, usersCtrl.list);
+router.post('/', auth.requireAuth, body('name').isString().notEmpty(), validate.validateRequest, usersCtrl.create);
+router.get('/:userId', auth.requireAuth, param('userId').isNumeric(), validate.validateRequest, usersCtrl.get);
+module.exports = router;

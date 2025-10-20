@@ -1,0 +1,11 @@
+const express = require('express');
+const { body, param } = require('express-validator');
+const router = express.Router();
+const articlesCtrl = require('../controllers/articlesController');
+const auth = require('../middlewares/auth');
+const validate = require('../middlewares/validate');
+const accessControl = require('../middlewares/accessControl');
+router.get('/', articlesCtrl.list);
+router.post('/', auth.requireAuth, body('title').isString().notEmpty(), validate.validateRequest, articlesCtrl.create);
+router.get('/:articleId', auth.requireAuth, param('articleId').isNumeric(), validate.validateRequest, accessControl.canAccessArticle, articlesCtrl.get);
+module.exports = router;

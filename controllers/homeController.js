@@ -1,0 +1,1 @@
+exports.index = (req, res) => res.type('text/plain').send('Welcome to API');
